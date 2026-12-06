@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mahnvi Didi</title>
+  <style>
+    :root {
+      --bg: #090706;
+      --surface: #17120f;
+      --gold: #f5b942;
+      --gold-bright: #fde047;
+      --gold-soft: rgba(245, 185, 66, 0.16);
+      --crimson: #e11d48;
+      --cream: #fff7ed;
+      --muted: #b8a89a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #2b1a12 0%, var(--bg) 72%);
+      color: var(--cream);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Ambient Animated Background Glows */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.22;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      width: 320px;
+      height: 320px;
+      background: var(--gold);
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb.two {
+      width: 360px;
+      height: 360px;
+      background: var(--crimson);
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.12); }
+    }
+
+    .topbar, .deck, .controls {
+      position: relative;
+      z-index: 5;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 94vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      gap: 12px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(23, 18, 15, 0.88);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .sound-btn {
+      background: rgba(23, 18, 15, 0.88);
+      color: var(--cream);
+      border: 1px solid rgba(255, 247, 237, 0.16);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .sound-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .deck {
+      position: relative;
+      width: min(760px, 94vw);
+      height: min(515px, 75vh);
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(34, 24, 19, 0.94), rgba(15, 11, 9, 0.98));
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 56px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 15px;
+      opacity: 0;
+      transform: translateX(56px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .slide.exit-left {
+      opacity: 0;
+      transform: translateX(-56px) scale(0.97);
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2.3px;
+      color: var(--gold);
+      font-weight: 700;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.8; text-shadow: 0 0 0 transparent; }
+      50% { opacity: 1; text-shadow: 0 0 14px rgba(245, 185, 66, 0.45); }
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3.6vw, 2.3rem);
+      line-height: 1.18;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff7ed, #fde68a, #f5b942);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub {
+      max-width: 480px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Animated Split Chocolate Wrapper */
+    .choco-cutter {
+      position: relative;
+      width: min(410px, 90vw);
+      height: 162px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: crosshair;
+      touch-action: none;
+      animation: hoverFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes hoverFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .choco-cutter.cut {
+      animation: none;
+    }
+
+    .half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      overflow: hidden;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .half.left {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .half.right {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .half svg {
+      position: absolute;
+      top: 0;
+      width: min(410px, 90vw);
+      height: 162px;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.6));
+    }
+
+    .half.left svg { left: 0; }
+    .half.right svg { right: 0; }
+
+    .choco-cutter.cut .half.left {
+      transform: translateX(-26px) rotate(-7deg);
+    }
+
+    .choco-cutter.cut .half.right {
+      transform: translateX(26px) rotate(7deg);
+    }
+
+    .slice-seam {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--gold-bright) 0 8px,
+        transparent 8px 13px
+      );
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.9);
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .choco-cutter.cut .slice-seam {
+      opacity: 0.2;
+    }
+
+    .cut-message {
+      position: relative;
+      z-index: 6;
+      background: linear-gradient(135deg, #be123c, #e11d48, #ea580c);
+      color: #fffbeb;
+      border: 1.5px solid #fde68a;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: clamp(0.68rem, 2vw, 0.84rem);
+      font-weight: 900;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      transform: scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
+    }
+
+    .choco-cutter.cut .cut-message {
+      transform: scale(1.08);
+      box-shadow: 0 14px 32px rgba(245, 185, 66, 0.4);
+    }
+
+    .status-note {
+      font-size: 0.82rem;
+      color: #fca5a5;
+      min-height: 20px;
+      transition: color 0.25s ease;
+    }
+
+    .status-note.unlocked {
+      color: #86efac;
+    }
+
+    .action-pill {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.42);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .action-pill:hover {
+      background: rgba(245, 185, 66, 0.26);
+      box-shadow: 0 0 18px rgba(245, 185, 66, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .action-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Animated Bouquet */
+    .bouquet-wrap {
+      width: 185px;
+      height: 210px;
+      cursor: pointer;
+      animation: bouquetSway 3.4s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .bouquet-wrap:hover {
+      transform: scale(1.07);
+    }
+
+    @keyframes bouquetSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .wish-card {
+      max-width: 500px;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .wish-card p {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .controls {
+      margin-top: 16px;
+      width: min(760px, 94vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--cream);
+      border: 1px solid rgba(255, 247, 237, 0.16);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.2s, background 0.2s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #231a15;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 247, 237, 0.22);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px rgba(245, 185, 66, 0.6);
+    }
+
+    /* Slash Spark & Confetti */
+    .spark {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold);
+      pointer-events: none;
+      z-index: 60;
+      animation: sparkFade 0.55s ease-out forwards;
+    }
+
+    @keyframes sparkFade {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -24px;
+      pointer-events: none;
+      z-index: 50;
+      animation: drop linear forwards;
+    }
+
+    @keyframes drop {
+      to {
+        transform: translateY(108vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="foilGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="65%" stop-color="#f1f5f9" />
+        <stop offset="100%" stop-color="#cbd5e1" />
+      </linearGradient>
+      <linearGradient id="chocGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#6e3517" />
+        <stop offset="100%" stop-color="#351608" />
+      </linearGradient>
+      <linearGradient id="caramelGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fbbf24" />
+        <stop offset="100%" stop-color="#b45309" />
+      </linearGradient>
+      <g id="sixersBarArt">
+        <rect x="18" y="10" width="374" height="142" rx="14" fill="url(#foilGrad)" />
+        <polygon points="18,10 200,10 134,152 18,152" fill="#3a170a" />
+        <rect x="6" y="10" width="14" height="142" rx="4" fill="#94a3b8" />
+        <rect x="390" y="10" width="14" height="142" rx="4" fill="#94a3b8" />
+        <path d="M245 36 Q295 16 348 32 Q372 70 350 118 Q298 130 240 112 Q258 76 245 36 Z" fill="url(#chocGrad)" />
+        <path d="M254 62 Q290 56 312 76 Q294 98 250 94 Z" fill="url(#caramelGrad)" />
+        <g transform="translate(52, 42) skewX(-12)">
+          <rect x="0" y="0" width="186" height="50" rx="7" fill="#dc2626" stroke="#f8fafc" stroke-width="3" />
+          <text x="93" y="35" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="31" font-style="italic" fill="#facc15" stroke="#111827" stroke-width="1">
+            SIXERS
+          </text>
+        </g>
+        <text x="152" y="114" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="18" fill="#291208">
+          Chocolate Bar
+        </text>
+        <rect x="20" y="134" width="370" height="18" fill="#d97706" />
+        <text x="205" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fffbeb" letter-spacing="0.5">
+          Milk Chocolate • Peanut • Caramel • Nougat
+        </text>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="topbar">
+    <span class="badge" id="slideCounter">Slide 1 / 4</span>
+    <button class="sound-btn" id="soundBtn" type="button">🔕 Chime: Off</button>
+  </div>
+
+  <main class="deck" id="deck">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-index="0">
+      <span class="kicker">Step 1 • Slice The Wrapper</span>
+      <h2>Happy Birthday Mahnvi Didi</h2>
+
+      <div class="choco-cutter" data-cutter="0">
+        <div class="half left">
+          <svg viewBox="0 0 410 162"><use href="#sixersBarArt" /></svg>
+        </div>
+        <div class="half right">
+          <svg viewBox="0 0 410 162"><use href="#sixersBarArt" /></svg>
+        </div>
+        <div class="slice-seam"></div>
+        <div class="cut-message">HAPPY BIRTHDAY MAHNVI DIDI</div>
+      </div>
+
+      <p class="status-note" data-status="0">🔒 Drag across the chocolate or click Cut to unlock Next</p>
+      <button class="action-pill" data-cut-btn="0" type="button">✂️ Cut Chocolate</button>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-index="1">
+      <span class="kicker">Step 2 • Second Cut</span>
+      <h2>Cut It Again for Mahnvi Didi</h2>
+
+      <div class="choco-cutter" data-cutter="1">
+        <div class="half left">
+          <svg viewBox="0 0 410 162"><use href="#sixersBarArt" /></svg>
+        </div>
+        <div class="half right">
+          <svg viewBox="0 0 410 162"><use href="#sixersBarArt" /></svg>
+        </div>
+        <div class="slice-seam"></div>
+        <div class="cut-message">HAPPY BIRTHDAY MAHNVI DIDI</div>
+      </div>
+
+      <p class="status-note" data-status="1">🔒 Cut this chocolate bar to unlock Next</p>
+      <button class="action-pill" data-cut-btn="1" type="button">✂️ Cut Chocolate</button>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-index="2">
+      <span class="kicker">Step 3 • Bouquet</span>
+      <h2>Flowers for Mahnvi Didi</h2>
+      <p class="sub">Click the bouquet to shower petals.</p>
+
+      <div class="bouquet-wrap" id="bouquetBtn" title="Click for flowers!">
+        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 102 L76 200 M100 102 L100 205 M100 102 L124 200" stroke="#22c55e" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="72" cy="110" rx="16" ry="8" transform="rotate(-25 72 110)" fill="#16a34a" />
+          <ellipse cx="128" cy="110" rx="16" ry="8" transform="rotate(25 128 110)" fill="#16a34a" />
+          <g transform="translate(62, 46)">
+            <circle cx="0" cy="-12" r="11" fill="#f472b6" /><circle cx="11" cy="-3" r="11" fill="#f472b6" />
+            <circle cx="7" cy="10" r="11" fill="#f472b6" /><circle cx="-7" cy="10" r="11" fill="#f472b6" />
+            <circle cx="-11" cy="-3" r="11" fill="#f472b6" /><circle cx="0" cy="0" r="8" fill="#fde047" />
+          </g>
+          <g transform="translate(138, 48)">
+            <circle cx="0" cy="-12" r="11" fill="#fb923c" /><circle cx="11" cy="-3" r="11" fill="#fb923c" />
+            <circle cx="7" cy="10" r="11" fill="#fb923c" /><circle cx="-7" cy="10" r="11" fill="#fb923c" />
+            <circle cx="-11" cy="-3" r="11" fill="#fb923c" /><circle cx="0" cy="0" r="8" fill="#fef08a" />
+          </g>
+          <g transform="translate(100, 36)">
+            <circle cx="0" cy="-14" r="13" fill="#e11d48" /><circle cx="13" cy="-4" r="13" fill="#e11d48" />
+            <circle cx="8" cy="12" r="13" fill="#e11d48" /><circle cx="-8" cy="12" r="13" fill="#e11d48" />
+            <circle cx="-13" cy="-4" r="13" fill="#e11d48" /><circle cx="0" cy="0" r="9" fill="#facc15" />
+          </g>
+          <polygon points="44,102 156,102 100,208" fill="#d4a373" stroke="#b07d4f" stroke-width="2" />
+          <rect x="76" y="146" width="48" height="10" rx="5" fill="#be123c" />
+          <circle cx="100" cy="151" r="5" fill="#fde047" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-index="3">
+      <span class="kicker">Step 4 • Birthday Wish</span>
+      <h2>Happy Birthday, Mahnvi Didi!</h2>
+      <div class="wish-card">
+        <p>
+          Wishing you a day full of smiles, sweet moments, good health, and happiness all year long.
+        </p>
+      </div>
+      <button class="action-pill" id="celebrateBtn" type="button">✨ Celebrate</button>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Slide navigation">
+    <button class="nav-btn" id="prevBtn" type="button">← Prev</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn" type="button">Next →</button>
+  </nav>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const dotsContainer = document.getElementById("dots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const counter = document.getElementById("slideCounter");
+    const soundBtn = document.getElementById("soundBtn");
+
+    let current = 0;
+    let soundOn = false;
+    let audioCtx = null;
+    const cutState = { 0: false, 1: false };
+
+    slides.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "dot" + (idx === 0 ? " active" : "");
+      btn.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+      btn.addEventListener("click", () => goTo(idx));
+      dotsContainer.appendChild(btn);
+    });
+    const dots = [...document.querySelectorAll(".dot")];
+
+    function playChime() {
+      if (!soundOn) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const t = audioCtx.currentTime + i * 0.08;
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.33);
+      });
+    }
+
+    function canLeaveCurrent() {
+      if (current === 0 || current === 1) return cutState[current];
+      return true;
+    }
+
+    function updateNav() {
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1 || !canLeaveCurrent();
+      counter.textContent = `Slide ${current + 1} / ${slides.length}`;
+    }
+
+    function goTo(nextIdx) {
+      if (nextIdx < 0 || nextIdx >= slides.length || nextIdx === current) return;
+      if (nextIdx > current && !canLeaveCurrent()) {
+        const note = document.querySelector(`[data-status="${current}"]`);
+        if (note) note.textContent = "⚠️ Cut the chocolate first to go Next!";
+        return;
+      }
+
+      slides[current].classList.remove("active");
+      slides[current].classList.add("exit-left");
+      const old = current;
+      setTimeout(() => slides[old].classList.remove("exit-left"), 460);
+
+      current = nextIdx;
+      slides[current].classList.add("active");
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      updateNav();
+      playChime();
+    }
+
+    function spawnSpark(x, y) {
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.style.left = x - 4 + "px";
+      s.style.top = y - 4 + "px";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 560);
+    }
+
+    function performCut(idx) {
+      if (cutState[idx]) return;
+      cutState[idx] = true;
+      const cutter = document.querySelector(`[data-cutter="${idx}"]`);
+      const note = document.querySelector(`[data-status="${idx}"]`);
+      if (cutter) {
+        cutter.classList.add("cut");
+        const rect = cutter.getBoundingClientRect();
+        spawnSpark(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+      }
+      if (note) {
+        note.textContent = "✅ Sliced! Next is now unlocked.";
+        note.classList.add("unlocked");
+      }
+      updateNav();
+      playChime();
+    }
+
+    document.querySelectorAll("[data-cutter]").forEach((cutter) => {
+      const idx = Number(cutter.dataset.cutter);
+      let dragging = false;
+      let startY = 0;
+
+      cutter.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        startY = e.clientY;
+        spawnSpark(e.clientX, e.clientY);
+      });
+
+      cutter.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        spawnSpark(e.clientX, e.clientY);
+        if (Math.abs(e.clientY - startY) > 16) {
+          dragging = false;
+          performCut(idx);
+        }
+      });
+
+      window.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+
+      cutter.addEventListener("click", () => performCut(idx));
+    });
+
+    document.querySelectorAll("[data-cut-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => performCut(Number(btn.dataset.cutBtn)));
+    });
+
+    prevBtn.addEventListener("click", () => goTo(current - 1));
+    nextBtn.addEventListener("click", () => goTo(current + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") goTo(current + 1);
+      if (e.key === "ArrowLeft") goTo(current - 1);
+    });
+
+    soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔔 Chime: On" : "🔕 Chime: Off";
+      if (soundOn) playChime();
+    });
+
+    function spawnParticles(items, count = 20) {
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti";
+        p.textContent = items[Math.floor(Math.random() * items.length)];
+        p.style.left = Math.random() * 94 + "vw";
+        p.style.fontSize = Math.random() * 12 + 18 + "px";
+        p.style.animationDuration = Math.random() * 1.3 + 1.6 + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3100);
+      }
+      playChime();
+    }
+
+    document.getElementById("bouquetBtn").addEventListener("click", () => {
+      spawnParticles(["🌹", "🌸", "🌷", "💐", "✨"], 20);
+    });
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      spawnParticles(["🎉", "🎂", "🍫", "💐", "✨"], 26);
+    });
+
+    updateNav();
+  </script>
+</body>
+</html>
